@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ec135b',
+                        'bg-dark': '#1a0d12',
+                        'bg-dark-lighter': '#2a1a20',
+                    },
+                    fontFamily: {
+                        'serif-kr': ['"Noto Serif KR"', 'serif'],
+                        'serif-en': ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        
+        .seasonal-overlay {
+            background: linear-gradient(to top, rgba(26, 13, 18, 0.95) 0%, rgba(26, 13, 18, 0) 100%);
+        }
+        
+        .blur-backdrop {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-slideUp {
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .lang-ko { display: block; }
+        .lang-en { display: none; }
+        
+        html[lang="en"] .lang-ko { display: none; }
+        html[lang="en"] .lang-en { display: block; }
+    </style>
+</head>
+<body class="bg-bg-dark text-stone-200 font-serif-kr overflow-x-hidden">
+    <!-- Grain Texture Overlay -->
+    <div class="fixed inset-0 grain-overlay z-50"></div>
+    
+    <main class="max-w-md mx-auto relative min-h-screen">
+        <!-- Hero Section -->
+        <section class="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover opacity-50" 
+                     src="https://lh3.googleusercontent.com/d/1GVHsHljFI0X33QUc-rU0FN23pprTu2pB" 
+                     alt="Wedding couple">
+                <div class="absolute inset-0 bg-gradient-to-b from-bg-dark/30 via-transparent to-bg-dark"></div>
+            </div>
+            
+            <!-- Music Toggle -->
+            <div class="absolute top-8 right-6 z-20">
+                <button class="w-10 h-10 rounded-full bg-white/5 backdrop-blur-md flex items-center justify-center border border-white/10 hover:bg-white/10 transition-all">
+                    <span class="material-icons text-white text-xl">music_note</span>
+                </button>
+            </div>
+            
+            <!-- Language Toggle -->
+            <div class="absolute top-8 left-6 z-20 flex gap-2">
+                <button onclick="switchLang('ko')" 
+                        class="lang-btn px-3 py-1 text-xs rounded-full border transition-all"
+                        data-lang="ko">
+                    KR
+                </button>
+                <button onclick="switchLang('en')" 
+                        class="lang-btn px-3 py-1 text-xs rounded-full border transition-all"
+                        data-lang="en">
+                    EN
+                </button>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="relative z-10 px-8 text-center max-w-md animate-fadeIn">
+                <span class="text-primary tracking-[0.3em] text-xs uppercase mb-4 block">
+                    SAVE THE DATE
+                </span>
+                <h1 class="text-4xl md:text-5xl font-light italic text-white leading-tight mb-6 font-serif-en">
+                    <span class="lang-ko">손을 맞잡고 함께한<br>사계절<br>우리는 결혼합니다</span>
+                    <span class="lang-en">Holding hands through<br>all four seasons,<br>we are getting married</span>
+                </h1>
+                <div class="w-12 h-[1px] bg-primary/60 mx-auto mb-6"></div>
+                <p class="text-lg text-white/80 font-light tracking-widest">
+                    <span class="lang-ko">동현 ❤ 유선</span>
+                    <span class="lang-en">DONGHYUN ❤ YISHAN</span>
+                </p>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+                <span class="material-icons text-white/50">expand_more</span>
+            </div>
+        </section>
+        
+        <!-- Our Journey Section -->
+        <section class="py-20 px-6">
+            <div class="text-center mb-16 animate-slideUp">
+                <h2 class="text-3xl font-light mb-3 font-serif-en italic">
+                    <span class="lang-ko">우리의 여정</span>
+                    <span class="lang-en">Our Journey</span>
+                </h2>
+                <p class="text-primary/70 text-sm tracking-widest uppercase">
+                    <span class="lang-ko">사랑의 사계절</span>
+                    <span class="lang-en">A Year of Love</span>
+                </p>
+            </div>
+            
+            <!-- Seasonal Grid -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Spring -->
+                <div class="relative aspect-[3/4] rounded-xl overflow-hidden group">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                         src="https://lh3.googleusercontent.com/d/1GVHsHljFI0X33QUc-rU0FN23pprTu2pB" 
+                         alt="Spring">
+                    <div class="absolute inset-0 seasonal-overlay flex items-end p-4">
+                        <div>
+                            <span class="text-white text-xs tracking-widest uppercase block mb-1">
+                                <span class="lang-ko">봄</span>
+                                <span class="lang-en">SPRING</span>
+                            </span>
+                            <p class="text-white/60 text-[10px] italic">
+                                <span class="lang-ko">새로운 시작</span>
+                                <span class="lang-en">New beginnings</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Summer -->
+                <div class="relative aspect-[3/4] rounded-xl overflow-hidden group mt-8">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                         src="https://lh3.googleusercontent.com/d/1tmqW9E4ZTvMnShXrG749iQzt9vtTYKHQ" 
+                         alt="Summer">
+                    <div class="absolute inset-0 seasonal-overlay flex items-end p-4">
+                        <div>
+                            <span class="text-white text-xs tracking-widest uppercase block mb-1">
+                                <span class="lang-ko">여름</span>
+                                <span class="lang-en">SUMMER</span>
+                            </span>
+                            <p class="text-white/60 text-[10px] italic">
+                                <span class="lang-ko">뜨거운 열정</span>
+                                <span class="lang-en">Burning passion</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Autumn -->
+                <div class="relative aspect-[3/4] rounded-xl overflow-hidden group -mt-8">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                         src="https://lh3.googleusercontent.com/d/1CS8QPDUb4dcbI5Ev3vasDgt2JnRA-EZh" 
+                         alt="Autumn">
+                    <div class="absolute inset-0 seasonal-overlay flex items-end p-4">
+                        <div>
+                            <span class="text-white text-xs tracking-widest uppercase block mb-1">
+                                <span class="lang-ko">가을</span>
+                                <span class="lang-en">AUTUMN</span>
+                            </span>
+                            <p class="text-white/60 text-[10px] italic">
+                                <span class="lang-ko">깊어가는 사랑</span>
+                                <span class="lang-en">Deepening love</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Winter -->
+                <div class="relative aspect-[3/4] rounded-xl overflow-hidden group">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                         src="https://lh3.googleusercontent.com/d/1uVykOItL7_b66RhLcMORjitYYJYv1JJc" 
+                         alt="Winter">
+                    <div class="absolute inset-0 seasonal-overlay flex items-end p-4">
+                        <div>
+                            <span class="text-white text-xs tracking-widest uppercase block mb-1">
+                                <span class="lang-ko">겨울</span>
+                                <span class="lang-en">WINTER</span>
+                            </span>
+                            <p class="text-white/60 text-[10px] italic">
+                                <span class="lang-ko">따뜻한 약속</span>
+                                <span class="lang-en">Warm promise</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Video Section -->
+        <section class="py-12 px-6 bg-bg-dark-lighter/50">
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-light mb-2 font-serif-en italic">
+                    <span class="lang-ko">우리의 이야기</span>
+                    <span class="lang-en">Our Story</span>
+                </h3>
+            </div>
+            <div class="max-w-md mx-auto rounded-xl overflow-hidden border border-primary/20">
+                <video controls playsinline class="w-full" preload="metadata">
+                    <source src="./wedding_video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+        
+        <!-- Event Details -->
+        <section class="py-20 px-6">
+            <div class="text-center mb-12">
+                <span class="material-icons text-primary mb-3 text-3xl">auto_awesome</span>
+                <h2 class="text-3xl font-light mb-2 font-serif-en italic">
+                    <span class="lang-ko">축하의 날</span>
+                    <span class="lang-en">The Celebration</span>
+                </h2>
+                <div class="w-12 h-px bg-primary/40 mt-4 mx-auto"></div>
+            </div>
+            
+            <!-- Date & Time -->
+            <div class="text-center mb-16">
+                <h3 class="text-5xl font-light mb-4 font-serif-en">
+                    <span class="lang-ko">2025년 봄</span>
+                    <span class="lang-en">Spring 2025</span>
+                </h3>
+                <p class="text-stone-400 text-sm tracking-wide">
+                    <span class="lang-ko">날짜와 장소는 추후 공지</span>
+                    <span class="lang-en">Date and venue to be announced</span>
+                </p>
+            </div>
+            
+            <!-- Venue Info -->
+            <div class="bg-primary/5 rounded-2xl p-8 border border-primary/10">
+                <div class="flex items-start justify-between mb-6">
+                    <div>
+                        <h4 class="text-xl font-medium mb-2">
+                            <span class="lang-ko">예식장</span>
+                            <span class="lang-en">The Venue</span>
+                        </h4>
+                        <p class="text-stone-400 text-sm">
+                            <span class="lang-ko">추후 공지</span>
+                            <span class="lang-en">To be announced</span>
+                        </p>
+                    </div>
+                    <div class="bg-primary/20 p-2 rounded-lg">
+                        <span class="material-icons text-primary">location_on</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Closing Message -->
+        <section class="py-20 px-10 text-center">
+            <p class="text-xl font-light italic leading-relaxed text-stone-300 font-serif-en">
+                <span class="lang-ko">
+                    "저희의 새로운 시작을<br>축복해 주시면 감사하겠습니다."
+                </span>
+                <span class="lang-en">
+                    "We invite you to celebrate<br>the first day of our forever."
+                </span>
+            </p>
+            <div class="mt-12 flex justify-center gap-4">
+                <div class="w-1 h-1 rounded-full bg-primary/40"></div>
+                <div class="w-1 h-1 rounded-full bg-primary/40"></div>
+                <div class="w-1 h-1 rounded-full bg-primary/40"></div>
+            </div>
+        </section>
+        
+        <!-- Fixed Bottom RSVP -->
+        <div class="fixed bottom-0 left-0 w-full p-6 z-50 pointer-events-none">
+            <div class="max-w-md mx-auto pointer-events-auto">
+                <button class="w-full bg-primary hover:bg-primary/90 text-white py-4 rounded-full shadow-2xl shadow-primary/40 font-medium tracking-widest text-sm flex items-center justify-center gap-3 transition-all active:scale-95">
+                    <span class="lang-ko">참석 의사 전달하기</span>
+                    <span class="lang-en">RSVP ATTENDANCE</span>
+                    <span class="material-icons text-sm">favorite</span>
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        function switchLang(lang) {
+            const html = document.documentElement;
+            html.setAttribute('lang', lang);
+            
+            // Update button styles
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('bg-primary', 'border-primary', 'text-white');
+                    btn.classList.remove('border-white/20', 'text-stone-400');
+                } else {
+                    btn.classList.remove('bg-primary', 'border-primary', 'text-white');
+                    btn.classList.add('border-white/20', 'text-stone-400');
+                }
+            });
+            
+            // Save preference
+            localStorage.setItem('wedding-lang', lang);
+        }
+        
+        // Initialize language on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('wedding-lang') || 'ko';
+            switchLang(savedLang);
+        });
+    </script>
+</body>
+</html>
